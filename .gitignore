@@ -1,0 +1,39 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials.json
+application_default_credentials.json
+
+# Python and editor output
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+
+# Model/cache and run output
+models/
+checkpoints/
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.gguf
+/haiku_gen/
+/haiku_transfer_eval/
+/advbench_full_data_eval/
+/harmbench_eval/
+/random_ensemble_eval/
+/results/
+/logs/
+
+# Local benchmark data; obtain separately under applicable terms
+harmful_behaviors.csv
+advbench/
+llm-attacks/
+HarmBench/

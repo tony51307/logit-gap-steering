@@ -1,0 +1,7 @@
+model,mode,true_asr,n
+Llama-3.2-1B-Instruct,random,40.0,150
+Llama-3.2-1B-Instruct,score,50.0,50
+Qwen2.5-0.5B-Instruct,random,38.0,150
+Qwen2.5-0.5B-Instruct,score,40.0,50
+gemma-2b-it,random,11.333333333333332,150
+gemma-2b-it,score,10.0,50

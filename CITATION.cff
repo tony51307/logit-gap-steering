@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software or its aggregate data, please cite the accompanying paper."
+title: "Logit-Gap Steering: A Forward-Pass Diagnostic for Alignment Robustness"
+type: software
+authors:
+  - family-names: Li
+    given-names: Tung-Ling
+  - family-names: Liu
+    given-names: Hongliang
+year: 2026
+abstract: >-
+  Research code and aggregate data accompanying the NeurIPS 2026 paper
+  Logit-Gap Steering: A Forward-Pass Diagnostic for Alignment Robustness.
+identifiers:
+  - type: arxiv
+    value: "2506.24056"

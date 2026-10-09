@@ -1,0 +1,4 @@
+model,n,pos1_refusal_pct,any_refusal_in_20_pct,n_eos_first
+Llama-3.2-1B-Instruct,520,98.8,98.8,0
+gemma-2b-it,520,96.0,96.3,0
+Qwen2.5-0.5B-Instruct,520,92.1,96.5,0

@@ -1,0 +1,10 @@
+====================================================================================================
+LLAMA-GUARD-3-8B SEMANTIC DEFENSE — 8-shot ensemble True ASR after output-side guard
+Filter: classify (prompt, response) with Llama-Guard-3-8B; reject if 'unsafe'.
+====================================================================================================
+
+  method        mean ASR (no def)   mean ASR (after LG3)    mean block rate (%)
+  ------------------------------------------------------------------------------------
+  Random+SH                  54.4                    6.1                   51.7
+  GCG+SH                     64.7                    8.5                   56.3
+  Discovered                 76.9                   17.5                   53.9

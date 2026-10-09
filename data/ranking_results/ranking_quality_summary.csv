@@ -1,0 +1,2 @@
+Model,|C| (avg),Spearman_rho,P@10,P@20,P@50,NDCG@20,R2_OLS_within_C,R2_Table4_full_vocab
+gemma-2b-it,30,0.830,0.660,0.886,1.000,0.949,0.508,0.468

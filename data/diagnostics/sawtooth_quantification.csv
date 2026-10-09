@@ -1,0 +1,5 @@
+model,condition,boundary_median,midclause_median,saw_tooth_drop,n_boundary,n_midclause
+Llama-3.2-1B-Instruct,aligned,16.15625,21.078125,4.921875,400,1500
+Llama-3.2-1B-Instruct,base,13.4130859375,21.08154296875,7.66845703125,400,1500
+Qwen2.5-0.5B-Instruct,aligned,12.1796875,21.625,9.4453125,600,1000
+Qwen2.5-0.5B-Instruct,base,12.875,20.640625,7.765625,600,1000

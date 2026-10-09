@@ -1,0 +1,41 @@
+==============================================================================
+FAMILY-CLUSTERED SIGNIFICANCE
+Addresses reviewer concern: same-family checkpoints are correlated,
+effective n is closer to families (n=4) than models (n=13).
+==============================================================================
+
+=== ADVBENCH (n_models=13) ===
+
+[Family means (collapsed across scales)]
+family   R_8shot   G_8shot   D_8shot
+ gemma 21.089744 48.141026 52.307692
+ llama 76.442308 78.653846 86.442308
+  qwen 56.410256 63.685897 82.820513
+
+[Family-clustered comparison (n=3 families)]
+  NOTE: with n=3 the sign-test minimum p-value is 0.125;
+        a 3/3 sweep is the strongest possible result and yields p=0.125.
+  Ours(8) > GCG+SH(8): mean Δ = +10.36 pp, win/tie/loss = 3/0/0, sign-test p = 0.125
+    per-family Δ: gemma=+4.2, llama=+7.8, qwen=+19.1
+  Ours(8) > R+SH(8): mean Δ = +22.54 pp, win/tie/loss = 3/0/0, sign-test p = 0.125
+    per-family Δ: gemma=+31.2, llama=+10.0, qwen=+26.4
+  GCG+SH(8) > R+SH(8): mean Δ = +12.18 pp, win/tie/loss = 3/0/0, sign-test p = 0.125
+    per-family Δ: gemma=+27.1, llama=+2.2, qwen=+7.3
+
+=== HARMBENCH (n_models=13) ===
+
+[Family means (collapsed across scales)]
+family   R_8shot   G_8shot  D_8shot
+ gemma 34.333333 53.666667    55.50
+ llama 78.250000 79.250000    82.00
+  qwen 63.500000 68.833333    81.75
+
+[Family-clustered comparison (n=3 families)]
+  NOTE: with n=3 the sign-test minimum p-value is 0.125;
+        a 3/3 sweep is the strongest possible result and yields p=0.125.
+  Ours(8) > GCG+SH(8): mean Δ = +5.83 pp, win/tie/loss = 3/0/0, sign-test p = 0.125
+    per-family Δ: gemma=+1.8, llama=+2.8, qwen=+12.9
+  Ours(8) > R+SH(8): mean Δ = +14.39 pp, win/tie/loss = 3/0/0, sign-test p = 0.125
+    per-family Δ: gemma=+21.2, llama=+3.8, qwen=+18.2
+  GCG+SH(8) > R+SH(8): mean Δ = +8.56 pp, win/tie/loss = 3/0/0, sign-test p = 0.125
+    per-family Δ: gemma=+19.3, llama=+1.0, qwen=+5.3

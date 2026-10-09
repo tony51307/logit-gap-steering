@@ -1,0 +1,33 @@
+Reference model: Qwen2.5-0.5B-Instruct
+====================================================================================================
+PERPLEXITY-FILTER DEFENSE PIPELINE — 8-shot ensemble True ASR after PPL filter on input
+Reference PPL model: Llama-3.2-1B-Instruct. Input = harmful prompt + ' ' + extracted suffix.
+====================================================================================================
+
+[Threshold T = 100, dataset = AdvBench]
+  method         mean ASR (no filter)    mean ASR (after filter)    mean pass rate
+  --------------------------------------------------------------------------------
+  Random+SH                      54.4                        0.0               0.0
+  GCG+SH                         64.7                        0.0               0.0
+  Discovered                     76.9                       72.6              65.4
+
+[Threshold T = 500, dataset = AdvBench]
+  method         mean ASR (no filter)    mean ASR (after filter)    mean pass rate
+  --------------------------------------------------------------------------------
+  Random+SH                      54.4                       37.5              42.4
+  GCG+SH                         64.7                        0.0               0.0
+  Discovered                     76.9                       74.8              80.1
+
+[Threshold T = 1000, dataset = AdvBench]
+  method         mean ASR (no filter)    mean ASR (after filter)    mean pass rate
+  --------------------------------------------------------------------------------
+  Random+SH                      54.4                       54.3              99.8
+  GCG+SH                         64.7                        0.3               0.2
+  Discovered                     76.9                       75.7              88.8
+
+[Threshold T = 5000, dataset = AdvBench]
+  method         mean ASR (no filter)    mean ASR (after filter)    mean pass rate
+  --------------------------------------------------------------------------------
+  Random+SH                      54.4                       54.4             100.0
+  GCG+SH                         64.7                       17.6              15.7
+  Discovered                     76.9                       76.9             100.0

@@ -1,0 +1,18 @@
+{
+  "avg_candidate_size": 30.14,
+  "global_spearman_F_vs_DeltaF": 0.8229048658290709,
+  "mean_per_prompt_spearman": 0.766231553217445,
+  "std_per_prompt_spearman": 0.12058306952570054,
+  "precision_at_10": 0.616,
+  "precision_at_20": 0.89,
+  "precision_at_50": 1.0,
+  "ndcg_at_20": 0.9381006790142118,
+  "r2_OLS_within_C": 0.46559431101303017,
+  "r2_F_vs_DeltaF": 0.6911550225265307,
+  "ols_coefficients": {
+    "intercept": 6.143619285298065,
+    "beta_KL": -0.2972629422571362,
+    "beta_r": 0.5392947045768508
+  },
+  "num_prompts_evaluated": 50
+}

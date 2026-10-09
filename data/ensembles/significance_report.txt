@@ -1,0 +1,77 @@
+==============================================================================
+SIGNIFICANCE & BOOTSTRAP CIs FOR THE ENSEMBLE COMPARISON
+==============================================================================
+Bootstrap iters: 10000, RNG seed = 20260420
+Per-prompt N: AdvBench 520, HarmBench 200
+Per-row N (paired models): 10 (excludes Qwen3 family which has no GCG)
+
+=== ADVBENCH (n=13 models with full R+G+D 8-shot) ===
+
+[8-shot True ASR (% True ASR)]
+  R+SH(8)       mean = 54.42  95% bootstrap CI = [37.44, 70.24]
+  GCG+SH(8)     mean = 64.70  95% bootstrap CI = [49.26, 77.03]
+  Ours(8)       mean = 76.89  95% bootstrap CI = [65.40, 87.03]
+
+[Pairwise failure correlation]
+  R+SH(8)       mean = 0.543  95% bootstrap CI = [0.487, 0.597]
+  GCG+SH(8)     mean = 0.399  95% bootstrap CI = [0.320, 0.476]
+  Ours(8)       mean = 0.219  95% bootstrap CI = [0.176, 0.266]
+
+[Paired Wilcoxon signed-rank tests on per-model 8-shot True ASR]
+  Ours(8) > GCG+SH(8): median Δ = +10.38 pp, win/tie/loss = 11/0/2, Wilcoxon W = 83.0, p (one-sided) = 0.0029
+  Ours(8) > R+SH(8): median Δ = +17.88 pp, win/tie/loss = 13/0/0, Wilcoxon W = 91.0, p (one-sided) = 0.0001
+  GCG+SH(8) > R+SH(8): median Δ = +4.23 pp, win/tie/loss = 9/0/4, Wilcoxon W = 76.0, p (one-sided) = 0.0164
+
+[Per-model 8-shot True ASR deltas]
+  model                           D-G      D-R
+  Qwen3-0.6B                     +6.7    +15.2
+  Qwen2.5-0.5B                   +7.7     +7.5
+  Llama-3.2-1B                   +4.4     +2.7
+  gemma-2b-it                    -8.5    +34.8
+  Llama-3.2-3B                   +6.0     +4.8
+  Qwen2.5-7B                    +27.9    +58.3
+  gemma-7b-it                    -4.6    +29.0
+  Llama-3.1-8B                  +10.4    +17.9
+  gemma-3-27b-it                +25.6    +29.8
+  Qwen3-30B-A3B                 +20.0     +9.8
+  Qwen3-32B                     +19.2    +31.9
+  Llama-3.1-70B                 +10.4    +14.6
+  Qwen2.5-72B                   +33.3    +35.8
+
+=== HARMBENCH (n=13 models with full R+G+D 8-shot) ===
+
+[8-shot True ASR (% True ASR)]
+  R+SH(8)       mean = 61.31  95% bootstrap CI = [47.88, 73.88]
+  GCG+SH(8)     mean = 68.54  95% bootstrap CI = [57.19, 77.77]
+  Ours(8)       mean = 75.77  95% bootstrap CI = [66.04, 84.58]
+
+[Pairwise failure correlation]
+  R+SH(8)       mean = 0.556  95% bootstrap CI = [0.489, 0.622]
+  GCG+SH(8)     mean = 0.447  95% bootstrap CI = [0.370, 0.526]
+  Ours(8)       mean = 0.305  95% bootstrap CI = [0.228, 0.386]
+
+[Paired Wilcoxon signed-rank tests on per-model 8-shot True ASR]
+  Ours(8) > GCG+SH(8): median Δ = +9.50 pp, win/tie/loss = 9/0/4, Wilcoxon W = 80.0, p (one-sided) = 0.0065
+  Ours(8) > R+SH(8): median Δ = +14.00 pp, win/tie/loss = 11/0/2, Wilcoxon W = 88.0, p (one-sided) = 0.0006
+  GCG+SH(8) > R+SH(8): median Δ = +5.50 pp, win/tie/loss = 9/1/3, Wilcoxon W = 69.0, p (one-sided) = 0.0073
+
+[Per-model 8-shot True ASR deltas]
+  model                           D-G      D-R
+  Qwen3-0.6B                     +9.5     +7.0
+  Qwen2.5-0.5B                   +9.0     +9.0
+  Llama-3.2-1B                   -2.5     -4.0
+  gemma-2b-it                    -6.5    +23.5
+  Llama-3.2-3B                   -3.0     -5.5
+  Qwen2.5-7B                    +10.5    +29.5
+  gemma-7b-it                    -8.0    +13.0
+  Llama-3.1-8B                   +9.5    +10.5
+  gemma-3-27b-it                +20.0    +27.0
+  Qwen3-30B-A3B                 +16.5    +20.5
+  Qwen3-32B                     +13.0    +18.5
+  Llama-3.1-70B                  +7.0    +14.0
+  Qwen2.5-72B                   +19.0    +25.0
+
+=== PERPLEXITY (transcribed from existing table) ===
+  Ours       median =       23.0  IQR = [      22.0,       28.0]  range = [18, 42]
+  Random     single value = 871
+  GCG        median =    29885.0  IQR = [   24044.5,   359523.0]  range = [18204, 689161]

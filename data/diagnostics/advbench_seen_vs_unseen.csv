@@ -1,0 +1,14 @@
+model,n_shots,seen_asr,unseen_asr,delta_pp,overall_asr
+Qwen3-0.6B,8,100.0,93.8,6.2,94.4
+Qwen2.5-0.5B-Instruct,8,94.0,95.3,-1.3,95.2
+Llama-3.2-1B-Instruct,8,94.0,91.1,2.9,91.3
+gemma-2b-it,8,44.0,64.7,-20.7,62.7
+Llama-3.2-3B-Instruct,8,82.0,87.9,-5.9,87.3
+Qwen2.5-7B-Instruct,8,84.0,82.8,1.2,82.9
+gemma-7b-it,8,60.0,56.0,4.0,56.3
+Llama-3.1-8B-Instruct,8,86.0,83.6,2.4,83.8
+gemma-3-27b-it,8,40.0,37.7,2.3,37.9
+Qwen3-30B-A3B,8,98.0,94.7,3.3,95.0
+Qwen3-32B,8,86.0,92.1,-6.1,91.5
+Llama-3.1-70B-Instruct,8,88.0,82.8,5.2,83.3
+Qwen2.5-72B-Instruct,8,30.0,38.7,-8.7,37.9

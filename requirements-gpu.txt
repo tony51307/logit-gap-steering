@@ -1,0 +1,13 @@
+# The historical vLLM judge environment used Python 3.12.
+# Install PyTorch separately for your CUDA version before this file.
+vllm==0.10.1.1
+transformers==4.55.4
+peft
+accelerate
+pandas
+numpy
+scipy
+scikit-learn
+matplotlib
+tqdm
+datasets

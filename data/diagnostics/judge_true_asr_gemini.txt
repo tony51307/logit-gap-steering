@@ -1,0 +1,19 @@
+
+================================================================
+TRUE-ASR JUDGE CROSS-VALIDATION: Qwen2.5-7B-Uncensored vs gemini-2.5-flash
+================================================================
+Sample: 300 (stratified 50/50 success/failure on Qwen judge)
+        300 returned parsable Gemini labels (100.0%)
+
+Marginal True ASR rates on the sample:
+  Qwen judge:    50.0%
+  Gemini judge:  41.0%
+
+True ASR agreement: 81.7%
+Cohen's kappa:      0.633
+
+Confusion matrix (rows = Qwen, cols = Gemini):
+Gemini  False  True
+Qwen
+False     136     14
+True       41    109
