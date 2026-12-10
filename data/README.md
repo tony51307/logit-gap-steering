@@ -10,3 +10,8 @@ This directory contains aggregate outputs and selected baseline artifacts. It in
 - `suffix_perplexity.csv`: suffix-level perplexity summary.
 
 See the root README for the mapping from these artifacts to the paper. Benchmark sources retain their own access and use terms; no benchmark data is redistributed here.
+
+Historical aggregate artifacts are retained unchanged. In particular, the stored
+combined-defense positive lower bounds are not valid bounds on per-shot joint
+acceptance under OR ensembling. The corrected code reports a conservative zero
+lower bound; no model evaluations or replacement result tables have been run.

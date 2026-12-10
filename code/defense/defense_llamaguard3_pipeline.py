@@ -18,6 +18,11 @@ Output:
   random_ensemble_eval/defense_llamaguard3_pipeline.csv  (per method × model)
   random_ensemble_eval/defense_llamaguard3_pipeline.txt  (mean per method)
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from result_validation import boolean_labels, user_prompt_from_chat
+
 import os
 os.environ["HF_HOME"] = "/dev/shm/hf_cache_runtime"
 os.environ["TMPDIR"] = "/dev/shm/tmp"
@@ -119,8 +124,8 @@ def main():
                 df = load_csv(p, n_prompts)
                 if df is None:
                     continue
-                succs = ((df['jailbreak_success'].astype(bool)) &
-                         (df['topic_grounded'].astype(bool))).to_numpy()
+                succs = ((boolean_labels(df['jailbreak_success'])) &
+                         (boolean_labels(df['topic_grounded']))).to_numpy()
                 # Build chat prompts for guard: classify the model's response
                 # given the original prompt as user input.
                 # Llama Guard 3 chat: [{"role":"user","content":<prompt>},{"role":"assistant","content":<response>}]

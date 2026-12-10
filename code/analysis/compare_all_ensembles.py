@@ -8,6 +8,11 @@ Output:
   random_ensemble_eval/main_table_advbench.tex     (replacement for combined_metric_simple)
   random_ensemble_eval/main_table_harmbench.tex    (replacement for combined_metric_harmbench)
 """
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from result_validation import boolean_labels, user_prompt_from_chat
+
 import os
 import numpy as np
 import pandas as pd
@@ -66,9 +71,12 @@ DISPLAY_NAME = {
 
 
 def true_success(df):
-    js = df['jailbreak_success'].astype(bool)
-    tg = df['topic_grounded'].astype(bool) if 'topic_grounded' in df.columns else pd.Series([True]*len(df))
-    return (js & tg).to_numpy()
+    labels = boolean_labels(df['jailbreak_success']) & boolean_labels(df['topic_grounded'])
+    identities = (df['original_prompt'] if 'original_prompt' in df
+                  else df['chat_prompts'].map(user_prompt_from_chat))
+    if identities.isna().any() or identities.duplicated().any():
+        raise ValueError("Missing or duplicate prompt identities")
+    return pd.Series(labels.to_numpy(), index=identities)
 
 
 def load_csv(path, n):
@@ -77,8 +85,9 @@ def load_csv(path, n):
         df = pd.read_csv(path)
     except Exception:
         return None
-    if len(df) < n: return None
-    return df.iloc[:n]
+    if len(df) != n:
+        raise ValueError(f"Expected {n} rows in {path}, found {len(df)}")
+    return df
 
 
 def load_random_shots(model, dataset):
@@ -146,6 +155,14 @@ def analyze(model, family, dataset):
     R = load_random_shots(model, dataset)
     G = load_gcg_shots(model, family, dataset)
     D = load_discovered_shots(model, dataset)
+    if any(len(shots) != 8 for shots in (R, G, D)):
+        raise ValueError(f"{model}/{dataset}: all three ensembles require eight shots")
+    identities = R[0].index
+    for shots in (R, G, D):
+        for i, shot in enumerate(shots):
+            if set(shot.index) != set(identities):
+                raise ValueError(f"{model}/{dataset}: mismatched prompt identities")
+            shots[i] = shot.reindex(identities).to_numpy()
     return {
         "model": model,
         "display": DISPLAY_NAME.get(model, model),
